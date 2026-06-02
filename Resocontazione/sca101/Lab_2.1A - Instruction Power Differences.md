@@ -22,7 +22,7 @@ wave = capture_trace()
 cw.plot(wave)
 ```
 
-> [!figure] ![[2_1_1_a.png]] 
+> [!figure] ![[figura_101_2_1_1.png]] 
 
 Il risultato della cattura e' un grafo che mostra attivita' quasi nulla.
 
@@ -68,11 +68,11 @@ wave2 = capture_trace()
 cw.plot(wave2)
 ```
 
-> [!figure] ![[2_1_2_a.png]]
+> [!figure] ![[figura_101_2_1_2.png]]
 
 Possiamo poi confrontare entrambi i grafici, prima e dopo l'esecuzione delle istruzioni sopra descritte:
 
-> [!figure] ![[2_1_3_a.png]]
+> [!figure] ![[figura_101_2_1_3.png]]
 
 <br>
 
@@ -93,7 +93,7 @@ end:
     //...
 ```
 
-> [!figure] ![[2_1_4_a.png]]
+> [!figure] ![[figura_101_2_1_4.png]]
 
 Il microcontrollore deve fare molto più che ripetere semplicemente la nostra istruzione (branch, condizioni, incrementi). Pertanto, un compilatore spesso eseguirà il "loop unrolling" per ottimizzare il codice. Poiché nel nostro caso la variabile `i` era `volatile`, il compilatore ha evitato questa ottimizzazione.
 
@@ -113,7 +113,7 @@ wave4 = capture_trace()
 cw.plot(wave4) * cw.plot(wave3)
 ```
 
-> [!figure] ![[2_1_5_a.png]]
+> [!figure] ![[figura_101_2_1_5.png]]
 
 <br>
 

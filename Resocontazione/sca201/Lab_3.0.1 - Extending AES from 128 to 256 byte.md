@@ -14,7 +14,7 @@ In `AES-128` il processo è il seguente:
 
 <br>
 
-> [!figure] ![[Pasted image 20251128125648.png]]
+> [!figure] ![[figura_201_3_1_1.png]]
 > Diagramma funzionale dell'AES-128 
 
 <br>
@@ -65,29 +65,29 @@ Non è semplice come la crittazione, ma si puo' fare. Dopo `InvSubBytes`:
 Cosi non attacchiamo un singolo byte alla volta (256 valori), ma 4 (4 294 967 296 valori).
 Per risolvere, scriviamo l'ultimo step come equazione:
 
-> [!latex] 
+> [!latex] <span class="hide-default-title"></span>
 > $$X_{13}= \text{SubBytes}^{-1}\left(\text {MixColumns }^{-1}\left(\text {ShiftRows }^{-1}\left(X_{14} \oplus K_{13}\right)\right)\right)$$
 
 Dove $X_{14}$ è l'output del round 14, $K_{13}$ è la `Round Key` a 16 byte per il round 13 (il nostro punto di attacco).
 `MixColumns` è una funzione lineare.
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$\text{MixColumns(A+B)} = \text{MixColumns(A)} + \text{MixColumns(B)}$$
 
 Usando questa proprietà possiamo scrivere la chiave IPOTETICA del round 13:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$K_{13}' = \text{MixColumns}^{-1}(\text{ShiftRows}^{-1}(K_{13}))$$
 
 E possiamo usare questa chiave ipotetica per calcolare l'output:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$\left.X_{13}=\text { SubBytes }^{-1}(\text {MixColumns }^{-1}\left(\text {ShiftRows }^{-1}\left(X_{14}\right)\right) \oplus K_{13}^{\prime}\right)$$
 
 Sappiamo tutto $X_{14}$ e possiamo quindi eseguire `InvMixColumns` e `InvShiftRows`, quindi siamo di nuovo ad un `AddRoundKey` seguito da un `InvSubBytes`.
 Possiamo poi recuperare la vera round key calcolando:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$K_{13} = \text{MixColumns}(\text{ShiftRows}(K_{13}'))$$
 
 Ora che abbiamo le chiavi per i round 13 e 14 possiamo calcolarci il resto del `Key Schedule`, includendo le chiavi per round 1 e 2.

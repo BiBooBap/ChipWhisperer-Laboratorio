@@ -6,7 +6,7 @@
 Una macchina a 32 bit puo' lavorare su parole a 32 bit, quindi sorpassiamo le parole a 8 bit.
 Partiamo dalle operazioni sulla SBOX:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $
 b = SBOX(state) = SBOX(\left[ \begin{array}
 & S0 & S4 & S8 & S12 \\
@@ -28,7 +28,7 @@ Volendo, possiamo anche velocizzare l'AES generando delle lookup tables a 32 bit
 Per avere il miglior vantaggio dall'algoritmo, osserviamo un'esecuzione tipica di un round AES.
 Eccetto l'ultimo round, un tipico round AES è fatto come segue:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $\text{a = Round Input}$
 > $\text{b = SubBytes(a)}$
 > $\text{c = ShiftRows(b)}$
@@ -38,7 +38,7 @@ Eccetto l'ultimo round, un tipico round AES è fatto come segue:
 E lasciamo `AddRoundKey` com'è.
 Le altre operazioni sono:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $b_{i,j} = \text{sbox}[a_{i,j}]$
 > \
 > $\left[ \begin{array} { c } { c _ { 0 , j } } \\ { c _ { 1 , j } } \\ { c _ { 2 , j } } \\ { c _ { 3 , j } } \end{array} \right] = \left[ \begin{array} { l } { b _ { 0 , j + 0 } } \\ { b _ { 1 , j + 1 } } \\ { b _ { 2 , j + 2 } } \\ { b _ { 3 , j + 3 } } \end{array} \right]$
@@ -50,12 +50,12 @@ Nota che la `ShiftRows` operation $b_{i, j+c}$ è uno shift ciclico e la moltipl
 E' possibile combinare tutte e tre le operazioni in una linea singola.
 Possiamo scrivere 4 byte di $d$ come la combinazione di 4 diversi vettori di byte:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $\left[ \begin{array} { l } { d _ { 0 , j } } \\ { d _ { 1 , j } } \\ { d _ { 2 , j } } \\ { d _ { 3 , j } } \end{array} \right] = \left[ \begin{array} { l } { 02 } \\ { 01 } \\ { 01 } \\ { 03 } \end{array} \right] \operatorname { sbox } \left[ a _ { 0 , j + 0 } \right] \oplus \left[ \begin{array} { l } { 03 } \\ { 02 } \\ { 01 } \\ { 01 } \end{array} \right] \operatorname { sbox } \left[ a _ { 1 , j + 1 } \right] \oplus \left[ \begin{array} { c } { 01 } \\ { 03 } \\ { 02 } \\ { 01 } \end{array} \right] \operatorname { sbox } \left[ a _ { 2 , j + 2 } \right] \oplus \left[ \begin{array} { c } { 01 } \\ { 01 } \\ { 03 } \\ { 02 } \end{array} \right] \operatorname { sbox } \left[ a _ { 3 , j + 3 } \right]$
 
 Ora, per ognuna di queste 4 componenti, possiamo tabulare gli output per ogni possibile input 8 bit:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $T _ { 0 } [ a ] = \left[ \begin{array} { l l } { 02 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 03 \times \operatorname { sbox } [ a ] } \end{array} \right]$
 > \
 > $T _ { 1 } [ a ] = \left[ \begin{array} { l } { 03 \times \operatorname { sbox } [ a ] } \\ { 02 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \end{array} \right]$
@@ -67,7 +67,7 @@ Ora, per ognuna di queste 4 componenti, possiamo tabulare gli output per ogni po
 Queste tables hanno $2^8$ differenti input 32 bit, quindi le tables assieme occupano 4kb.
 Possiamo computare ora un round di AES calcolando:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $\left[ \begin{array} { l } { d _ { 0 , j } } \\ { d _ { 1 , j } } \\ { d _ { 2 , j } } \\ { d _ { 3 , j } } \end{array} \right] = T _ { 0 } \left[ a _ { 0 } , j + 0 \right] \oplus T _ { 1 } \left[ a _ { 1 } , j + 1 \right] \oplus T _ { 2 } \left[ a _ { 2 } , j + 2 \right] \oplus T _ { 3 } \left[ a _ { 3 } , j + 3 \right]$
 
 Un intero round, incluso `AddRoundKey` alla fine, impiega 16 table lookups e 16 operazioni XOR a 32 bit.
@@ -132,7 +132,7 @@ project.save()
 cw.plot(project.waves[0])
 ```
 
-> [!figure] ![[Pasted image 20260523232349.png]]
+> [!figure] ![[figura_201_2_1_1.png]]
 > Tracce catturate durante l'esecuzione dell'algoritmo ottimizzato
 
 Anche analizzando scrupolosamente il grafico, non riusciremo più a trovare quando vengono eseguiti i `round` dell'algoritmo AES, in aggiunta la sua esecuzione é stata molto più veloce rispetto a prima (`TINYAES128C` ci permetteva solo di arrivare al secondo round del processo di criptazione, mentre con `MBED` possiamo finire il processo in meno di $5000$ samples).
@@ -148,14 +148,14 @@ attack = cwa.cpa(project, leak_model)
 results = attack.run(cwa.get_jupyter_callback(attack))
 ```
 
-> [!figure] ![[Pasted image 20260523233333.png]]
+> [!figure] ![[figura_201_2_1_2.png]]
 
 ### 2.1) Miglioramento del modello
 Il modello funziona bene con la nuova libreria, ma non é il migliore.
 Usandone uno più efficiente possiamo attaccare tutte le `T-Tables`.
 Ritornando a quest'ultime:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $T _ { 0 } [ a ] = \left[ \begin{array} { l l } { 02 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 03 \times \operatorname { sbox } [ a ] } \end{array} \right]$
 > 
 > $T _ { 1 } [ a ] = \left[ \begin{array} { l } { 03 \times \operatorname { sbox } [ a ] } \\ { 02 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \\ { 01 \times \operatorname { sbox } [ a ] } \end{array} \right]$
@@ -167,12 +167,12 @@ Ritornando a quest'ultime:
 
 Per ogni richiamo di una `T-Table`, viene eseguito l'accesso al seguente:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $\operatorname {sbox}[a]$, $\operatorname {sbox}[a]$, $2 \times \operatorname {sbox}[a]$, $3 \times \operatorname {sbox}[a]$
 
 Quindi al posto di prendere l'Hamming Weight della SBOX, possiamo prendere l'HW di tutto l'accesso citato:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $h = \operatorname {hw}[\operatorname {sbox}[a]] + \operatorname {hw}[\operatorname {sbox}[a]] + \operatorname {hw}[2 \times \operatorname {sbox}[a]] + \operatorname {hw}[3 \times \operatorname {sbox}[a]]$
 
 ChipWhisperer offre già questo modello nel framework, accessibile con `cwa.leakage_models.t_table`.
@@ -186,7 +186,7 @@ attack = cwa.cpa(project, leak_model)
 results = attack.run(cwa.get_jupyter_callback(attack))
 ```
 
-> [!figure] ![[Pasted image 20260523234226.png]]
+> [!figure] ![[figura_201_2_1_3.png]]
 
 Decisamente meglio!
 
@@ -200,7 +200,7 @@ Nel processo normalmente vengono applicate le funzioni `subbytes`, `shiftrows`,
 
 Teoricamente, seguendo questa logica, non si dovrebbe poter usare una reverse T-Table per la decriptazione, ma invece si può, essendo `mixcolumns` una somma lineare fatta come segue:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $mixcolumns(key+state) = mixcolumns(key) + mixcolumns(state)$
 
 `MBEDTLS` usa questo esatto approccio.

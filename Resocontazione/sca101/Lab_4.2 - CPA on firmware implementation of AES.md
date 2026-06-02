@@ -6,7 +6,7 @@
 
 Array di tracce iniziale:
 
-> [!figure] ![[4_2_1.png]]
+> [!figure] ![[figura_101_4_2_1.png]]
 
 ```python
 sbox = [
@@ -67,8 +67,6 @@ inspect_calculation(0xA1, 0x79)
 inspect_calculation(0x22, 0xB1)
 ```
 
-<br>
-
 ```Output
 --- Analisi per Input: 0xa1 e Key: 0x79 ---
 1. XOR (0xa1 ^ 0x79):     0xd8
@@ -90,7 +88,7 @@ inspect_calculation(0x22, 0xB1)
 ***
 Con l'algoritmo testiamo quanto è buono il nostro guess usando il Coefficiente di Correlazione di Pearson, che misura la correlazione lineare tra due dataset.
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > #### Algoritmo di Pearson:
 > Per dei dataset $X$ e $Y$ di lunghezza $N$, con le medie di $\bar{X}$ e $\bar{Y}$ rispettivamente:
 > $$r = \frac{cov(X, Y)}{\sigma_X \sigma_Y}$$
@@ -123,7 +121,7 @@ def cov(X, X_bar, Y, Y_bar):
 ***
 La correlazione tra i dati utilizza la formula tra $X$ e $Y$ dataset:
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$r = \frac{cov(X, Y)}{\sigma_X \sigma_Y}$$
 
 Correliamo ora su una misurazione (`trace_array`) e Hamming Weight del valore "key guess".
@@ -216,7 +214,7 @@ max(maxcpa)
 ```
 
 #### Equazione finale:
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$cpaoutput = \frac{cov(X, Y)}{\sigma_X \sigma_Y}$$
 
 <br>
@@ -247,7 +245,7 @@ print("Key guess: ", hex(guess))
 print("Correlation: ", guess_corr)
 ```
 
-> [!figure] ![[Pasted image 20251124134043.png]]
+> [!figure] ![[figura_101_4_2_2.png]]
 
 > [!Ricorda]
 > `.traspose()` serve a non avere l'array "hws" degli hamming weights con piu' colonne e una sola riga: come abbiamo visto prima e' formata da una sola colonna e piu' righe.
@@ -282,7 +280,7 @@ for b in bestguess: print("%02x " % b, end="")
 print("\n", cparefs)
 ```
 
-> [!figure] ![[Pasted image 20251124134308.png]]
+> [!figure] ![[figura_101_4_2_3.png]]
 > Esecuzione dell'attacco su tutti i byte della chiave
 
 <br>
@@ -294,7 +292,7 @@ print("\n", cparefs)
 - Attualmente il loop deve analizzare tutte le tracce per calcolarsi la correlazione, e su lunghi attacchi (10k+ traces) non avremo feedback dall'attacco fino alla fine del processo. Inoltre se non abbiamo abbastanza tracce, lo scopriremo solo alla fine e dovremo ripetere tutta la cattura.
 
 	Possiamo dunque usare la versione migliorata del calcolo di correlazione:
-	> [!latex]
+	> [!latex] <span class="hide-default-title"></span>
 	> $$r_{i,j} = \frac{D\sum_{d=1}^{D}h_{d,i}t_{d,j}-\sum_{d=1}^{D}h_{d,i}\sum_{d=1}^{D}t_{d,j}}{\sqrt{((\sum_{d=1}^Dh_{d,i})^2-D\sum_{d=1}^Dh_{d,i}^2)-((\sum_{d=1}^Dt_{d,j})^2-D\sum_{d=1}^Dh_{d,j}^2)}}$$
 	
 	> [!table]

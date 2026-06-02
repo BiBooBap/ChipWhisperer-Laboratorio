@@ -44,7 +44,7 @@ for i in range(10):
 plt
 ```
 
-> [!figure] ![[bokeh_plot8.png]]
+> [!figure] ![[grafico_201_1_1_1.png]]
 
 Non si capisce cosa e come attaccare!
 Proviamo comunque ad eseguire un attacco CPA:
@@ -57,7 +57,7 @@ cb = cwa.get_jupyter_callback(attack)
 results = attack.run(cb)
 ```
 
-> [!figure] ![[Pasted image 20260523222520.png]]
+> [!figure] ![[figura_201_1_1_2.png]]
 
 Ed effettivamente faila l'esecuzione, essendo che le correlazioni sono basse.
 Cio' è dovuto al fatto che le `SBOX` sono in un punto diverso su ogni traccia.
@@ -93,13 +93,13 @@ Poi, scegliamo una traccia di riferimento.
 > 2. L'offset massimo che possiamo avere è limitato da quanto è vicino il riferimento agli estremi della traccia.
 > 3. Non ci riguarda per questo lab, ma generalmente non scegliamo la più unica, in quanto se il trigger viene fatto leggermente prima ci sarà una differenza ben visibile nella transizione tra serial e AES, ma per il SAD è non optimal essendo che le parti seriali cambiano molto tra le tracce.
 
-> [!figure] ![[Pasted image 20251202131343.png]]
+> [!figure] ![[figura_201_1_1_3.png]]
 > Esempio di buona scelta per il calcolo del SAD.
 
 <br>
 Ora vediamo nel nostro grafico cosa prendere, plottiamo la prima traccia:
 
-> [!figure] ![[bokeh_plot9.png]]
+> [!figure] ![[grafico_201_1_1_4.png]]
 
 Tra di esse scegliamo qualche punto "unico", personalmente vado per il range [765, 1255]:
 
@@ -108,7 +108,7 @@ ref_trace = proj.waves[0][765:1255]
 cw.plot(proj.waves[0][1700:2000])
 ```
 
-> [!figure] ![[Pasted image 20251202132326.png]]
+> [!figure] ![[figura_201_1_1_5.png]]
 
 Possiamo vedere che vi è la presenza di un punto unico rispetto ai precedenti e successivi.
 
@@ -125,7 +125,7 @@ def get_sad_plot(ref_trace, target_trace):
 cw.plot(get_sad_plot(ref_trace, proj.waves[1]))
 ```
 
-> [!figure] ![[Pasted image 20251202132532.png]]
+> [!figure] ![[figura_201_1_1_6.png]]
 
 Lo spike più grande è quello che cerchiamo (NON MOLTEPLICI).
 Nel nostro caso ci tocca modificare il range leggermente in [765, 955].
@@ -139,7 +139,7 @@ print(target_offset)
 cw.plot(proj.waves[0][:]) * cw.plot(proj.waves[1][target_offset:])
 ```
 
-> [!figure] ![[Pasted image 20251202133348.png]]
+> [!figure] ![[figura_201_1_1_7.png]]
 
 Ora dobbiamo solo shiftarlo in avanti, ma abbiamo bisogno che le tracce siano tutte della stessa lunghezza e muovendole indietro non abbiamo dati alla fine, risultando in tracce più piccole del solito.
 Soluzione migliore: **riempire il resto dei dati con zeri**.
@@ -153,13 +153,11 @@ new_trace[-target_offset2:] = proj.waves[5][:target_offset2]
 cw.plot(proj.waves[0]) * cw.plot(new_trace)
 ```
 
-<br>
-
 ```output
 Target offset = 96
 ```
 
-> [!figure] ![[Pasted image 20251202133717.png]]
+> [!figure] ![[figura_201_1_1_8.png]]
 
 Ora, proviamo il resync valutando per offset in 3 casi:
 - \> 0
@@ -188,7 +186,7 @@ for i in range(10):
 plt
 ```
 
-> [!figure] ![[Pasted image 20251202134149.png]]
+> [!figure] ![[figura_201_1_1_9.png]]
 
 Notiamo che tutto si allinea correttamente.
 
@@ -212,7 +210,7 @@ cb = cwa.get_jupyter_callback(attack)
 results = attack.run(cb)
 ```
 
-> [!figure] ![[Pasted image 20251202134343.png]]
+> [!figure] ![[figura_201_1_1_10.png]]
 
 Successo!
 
@@ -243,7 +241,7 @@ for i in range(10):
 plt
 ```
 
-> [!figure] ![[Pasted image 20251204140201.png]]
+> [!figure] ![[figura_201_1_1_11.png]]
 
 Ora riproduciamo l'attacco:
 
@@ -255,6 +253,6 @@ cb = cwa.get_jupyter_callback(attack)
 results = attack.run(cb)
 ```
 
-> [!figure] ![[Pasted image 20251204140309.png]]
+> [!figure] ![[figura_201_1_1_12.png]]
 
 Riuscito!

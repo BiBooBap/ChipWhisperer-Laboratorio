@@ -21,8 +21,6 @@ for wave in proj.waves:
     print(wave[0])
 ```
 
-<br>
-
 ```output
 -------------------------------------------------
 					  TUTTO
@@ -150,8 +148,6 @@ attack = cwa.cpa(proj, leak_model)
 print(attack)
 ```
 
-<br>
-
 ```output
 <chipwhisperer.analyzer.attacks.cpa_new.CPA object at 0x000002990C78D7C0>
 project     = <chipwhisperer.common.api.ProjectFormat.Project object at 0x000002992DD55340>
@@ -167,8 +163,6 @@ subkey_list = range(0, 16)
 results = attack.run()
 print(results)
 ```
-
-<br>
 
 ```output
 Subkey KGuess Correlation
@@ -215,8 +209,6 @@ stat_data = results.find_maximums()
 df = pd.DataFrame(stat_data).transpose()
 print(df.head())
 ```
-
-<br>
 
 ```output
                                 0                                1   \
@@ -296,7 +288,7 @@ def color_corr_key(row):
 df.head().style.format(format_stat).apply(color_corr_key, axis=1)
 ```
 
-> [!figure] ![[Pasted image 20251127154413.png]]
+> [!figure] ![[figura_101_4_3_1.png]]
 
 Possiamo migliorarlo dandogli un po' di intervalli, cosi da vedere in tempo reale l'esecuzione:
 
@@ -315,10 +307,10 @@ def stats_callback():
 results = attack.run(stats_callback, 10)
 ```
 
-> [!figure] ![[20251127-1453-16.3714373-ezgif.com-video-to-gif-converter.gif]]
+> [!figure] ![[animazione_101_4_3_2.gif]]
 > GIF del processo di esecuzione
 
-> [!figure] ![[Pasted image 20251127161529.png]]
+> [!figure] ![[figura_101_4_3_3.png]]
 > 
 > Risultato finale
 
@@ -331,11 +323,11 @@ cb = cwa.get_jupyter_callback(attack)
 results = attack.run(cb, 10)
 ```
 
-> [!figure] ![[20251127-1518-08.1879284-ezgif.com-video-to-gif-converter.gif]]
+> [!figure] ![[animazione_101_4_3_4.gif]]
 > GIF del processo
 > 
 
-> [!figure] ![[Pasted image 20251127162102.png]]
+> [!figure] ![[figura_101_4_3_5.png]]
 > Risultato finale
 
 <br>
@@ -394,7 +386,7 @@ final_plot.opts(
 )
 ```
 
-> [!figure] ![[bokeh_plot5.png]]
+> [!figure] ![[grafico_101_4_3_6.png]]
 
 Gli spike sono dovuti al `SBOX` lookup, è quello che stiamo cercando.
 Generalmente usiamo i valori assoluti nei nostri processi, quindi qui troviamo valori negativi.
@@ -406,7 +398,7 @@ Vedendo meglio, ci sono `16` spikes in un determinato lasso temporale, quindi vo
 ### 2.2) PGE vs TRACES
 Plottiamo ora la **Partial Guessing Entropy (PGE)** a confronto con il numero di tracce.
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $$\text{PGE = di quanti spot è lontana la subkey attuale dal top spot}$$
 > $$\text{nella nostra tabella dei guess}$$
 
@@ -427,7 +419,7 @@ for bnum in range(1, 16):
 curve.opts(width=900, height=600)
 ```
 
-> [!figure] ![[bokeh_plot6.png]]
+> [!figure] ![[grafico_101_4_3_7.png]]
 
 Possiamo notare dal plot che abbiamo rotto l'AES senza usare tutte le tracce.
 Ovviamente questo è il caso nostro specifico, ma potrebbe non accadere sempre così.
@@ -464,7 +456,7 @@ for i in range(len(pda.columns)):
 curve.opts(width=900, height=600)
 ```
 
-> [!figure] ![[bokeh_plot7.png]]
+> [!figure] ![[grafico_101_4_3_8.png]]
 > Quante **guess** per ogni **key**
 
 Tutte le correlazioni sono alte all'inizio, poi tutte tranne la guess corretta scendono rapidamente di valore. Dunque non sempre la correlazione più alta è la guess corretta.

@@ -13,3 +13,15 @@
 !/Code Paste/**
 !/Exported/
 !/Exported/**
+!/quartz_site/
+!/quartz_site/**
+!/.github/
+!/.github/**
+quartz_site/node_modules/
+quartz_site/.quartz/
+quartz_site/public/
+quartz_site/.quartz-cache/
+quartz_site/.DS_Store
+quartz_site/.gitignore
+quartz_site/prof
+quartz_site/tsconfig.tsbuildinfo

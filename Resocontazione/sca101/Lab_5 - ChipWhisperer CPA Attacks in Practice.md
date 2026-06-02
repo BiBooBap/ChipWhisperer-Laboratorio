@@ -60,7 +60,7 @@ for i in trange(num_traces, desc='Capturing traces'):
 project.save()
 ```
 
-> [!figure] ![[Pasted image 20251127173332.png]]
+> [!figure] ![[figura_101_5_1_1.png]]
 
 ```python
 scope.dis()
@@ -83,10 +83,10 @@ attack = cwa.cpa(project, leak_model)
 results = attack.run(cwa.get_jupyter_callback(attack))
 ```
 
-> [!figure] ![[20251127-1635-35.6798478-ezgif.com-video-to-gif-converter.gif]]
+> [!figure] ![[animazione_101_5_1_2.gif]]
 > GIF del processo
 
-> [!figure] ![[Pasted image 20251127173841.png]]
+> [!figure] ![[figura_101_5_1_3.png]]
 > Risultato finale
 
 <br>
@@ -122,4 +122,4 @@ disp.show_pge()
 
 Il risultato tabellare (una parte) è osservabile in versione completa solo da notebook o browser:
 
-> ![[5_1_table.html]]
+> ![[tabella_101_5_1_4.html]]

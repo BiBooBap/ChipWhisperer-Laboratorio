@@ -45,7 +45,7 @@ assert(len(trace_array) == 2500)
 print("✔️ OK to continue!")
 ```
 
-> [!figure] ![[{AF87497C-D865-42C5-AE5F-EB72951B347F}.png]]
+> [!figure] ![[figura_101_3_3_1.png]]
 
 Plottiamo il grafico delle prime 2 tracce (tra le 2500):
 
@@ -53,7 +53,7 @@ Plottiamo il grafico delle prime 2 tracce (tra le 2500):
 cw.plot(trace_array[0]) * cw.plot(trace_array[1])
 ```
 
-> [!figure] ![[{F668BED7-C3A1-4C41-A91C-3C799C081A55}.png]]
+> [!figure] ![[figura_101_3_3_2.png]]
 
 Il format dei dati risulta essere come segue:
 
@@ -61,8 +61,6 @@ Il format dei dati risulta essere come segue:
 print(textin_array[0])
 print(textin_array[1])
 ```
-
-<br>
 
 ```Output
 CWbytearray(b'6d fd 71 ef 42 b1 ae d8 a8 35 93 60 24 9c 25 a9')
@@ -82,8 +80,6 @@ import numpy as np
 numtraces = np.shape(trace_array)[0] #total number of traces
 numpoints = np.shape(trace_array)[1] #samples per trace
 ```
-
-<br>
 
 ```output
 Numero totale tracce 2500 | Numero samples per traccia 5000
@@ -125,8 +121,6 @@ for guess in ordered_indexes[0:5]:
     print("Key Guess {:02X}: {:f}".format(guess, mean_diffs[guess]))
 ```
 
-<br>
-
 ```Output
 Key Guess 2B: 0.006401
 Key Guess 86: 0.004883
@@ -166,10 +160,10 @@ def calculate_diffs(guess, byteindex=0, bitnum=0):
 cw.plot(calculate_diffs(0x2B)) * cw.plot(calculate_diffs(0x2C)) * cw.plot(calculate_diffs(0x2D))
 ```
 
->[!figure] ![[bokeh_plot.png]]
+>[!figure] ![[grafico_101_3_3_3.png]]
 >[Diff.1] Grafico completo delle differenze
 
->[!figure] ![[{02283F9D-D746-41B0-A98E-7EC772DA0D38}.png]]
+>[!figure] ![[figura_101_3_3_4.png]]
 >[Diff.2] Picco della differenza maggiore nel grafo
 
 <br>
@@ -218,7 +212,7 @@ for subkey in trange(0, 16, desc="Attacking Subkey"):
     print("\n")
 ```
 
->[!figure] ![[{9D01E22D-2811-4E74-941C-494222558228}.png]]
+>[!figure] ![[figura_101_3_3_5.png]]
 
 ```output
 Subkey  0 - most likely 2B (actual 2B)
