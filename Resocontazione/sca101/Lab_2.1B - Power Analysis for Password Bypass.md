@@ -48,10 +48,10 @@ plt.show()
 ```
 
 Ecco una traccia indicativa:
-> [!figure] ![[2_1_1.png]]
+> [!figure] ![[figura_101_2_2_1.png]]
 
 Facendo zoom, possiamo notare due percorsi di codice differenti presi dal microcontrollore in base alla correttezza del carattere elaborato:
-> [!figure] ![[2_1_1_b 1.png]]
+> [!figure] ![[figura_101_2_2_2.png]]
 
 Se plottiamo l'invio di ogni possibile carattere della password possiamo notare come un carattere "outlier" (la lettera giusta) non segua il pattern di tutti gli altri.
 
@@ -66,7 +66,7 @@ for char in LIST_OF_VALID_CHARACTERS:
 plt.show()
 ```
 
-> [!figure] ![[Pasted image 20260515185348.png]]
+> [!figure] ![[figura_101_2_2_3.png]]
 
 <br>
 
@@ -83,7 +83,7 @@ fig *= cw.plot(other_trace)
 fig
 ```
 
-> [!figure] ![[2_1_2.png]]
+> [!figure] ![[figura_101_2_2_4.png]]
 
 Questo disegnerà una traccia con l'immissione di “\x00”, ovvero una password nulla! Si tratta di un carattere non valido, che sembra essere trattato come qualsiasi altra password non valida.
 
@@ -109,8 +109,6 @@ for ch in valid_chars:
 print("\nTotale tracce catturate:", len(all_traces))
 print("Chiavi salvate:", list(all_traces.keys()))
 ```
-
-<br>
 
 ```output
 Captured trace for char: a
@@ -154,7 +152,7 @@ Totale tracce catturate: 36
 Chiavi salvate: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 ```
 
-> [!figure] ![[Pasted image 20260515190211.png]]
+> [!figure] ![[figura_101_2_2_5.png]]
 
 Qui possiamo notare molto facilmente le differenze nelle esecuzioni.
 
@@ -235,8 +233,6 @@ for i in range(16):
 # -------------------------------
 print(f"Password finale: {guessed_pwd}")
 ```
-
-<br>
 
 ```output
 [i=0] Best char: h  diff=27.43359375

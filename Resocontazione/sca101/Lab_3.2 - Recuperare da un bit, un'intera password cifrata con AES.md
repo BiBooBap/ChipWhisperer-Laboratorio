@@ -8,7 +8,7 @@ In questo laboratorio si utilizzerà il ChipWhisperer per ricavare una password 
 ***
 ## 0) L'algoritmo AES
 ***
-> [!figure] ![[{64170A3A-8B24-4434-A278-87325E4896DC}.png]]
+> [!figure] ![[figura_101_3_2_1.png]]
 > Rappresentazione grafica esecuzione AES
 
 L'AES funziona come segue:
@@ -19,7 +19,7 @@ L'AES funziona come segue:
 3. Il risultato della funzione XOR viene fatto passare per un array S-Box, che fa il lookup del parametro XOR tra i valori dell'array e produce a sua volta un output, che e' fatto tipo
    `"0x" + x + y`
    
-	```python
+```python
 sbox = [
     # 0    1    2    3    4    5    6    7    8    9    a    b    c    d    e    f 
     0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76, # 0
@@ -39,14 +39,14 @@ sbox = [
     0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf, # e
     0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16  # f
 ]
-	```
+```
    
 1. Viene chiamato poi l'AES per cryptare inputdata, con chiave custom
    
-	```python
+```python
 def aes_internal(inputdata, key):
     return sbox[inputdata ^ key]
-	```
+```
 
 <br>
 
@@ -67,8 +67,6 @@ Il seguente `leaked_data` array ha come contenuto 1 e 0 in base al bit di valore
 ```python
 leaked_data = [(aes_secret(a) & 0x01) for a in input_data]
 ```
-
-<br>
 
 ```output
 [1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 
@@ -157,8 +155,6 @@ for guess in range(0, 256):
     # {:02X} stampa in formato byte hexadecimal invece che decimale, omettendo "0x"
     print("Guess {:02X}: {:4d} bits same".format(guess, same_count))
 ```
-
-<br>
 
 ```Output
 Guess 00:  540 bits same
@@ -446,8 +442,6 @@ for guess in sorted_list[0:5]:
         print("Key Guess {:02X} = {:04d} matches".format(guess, guess_list[guess]))
 ```
 
-<br>
-
 ```Output
 Key Guess AB = 1000 matches
 Key Guess AE = 0587 matches
@@ -507,8 +501,6 @@ for bit_guess in range(0, 8):
     for guess in sorted_list[0:5]:
             print("Key Guess {:02X} = {:04d} matches".format(guess, guess_list[guess]))
 ```
-
-<br>
 
 ```Output
 Checking bit 0
@@ -652,8 +644,6 @@ for chance_correct in chances_to_try:
         raise ValueError("Failed to find answer for %d %% - need more traces"%(chance_correct))
 ```
 
-<br>
-
 ```output
 Found key at 20 % correct data with 32 encryptions
 Found key at 25 % correct data with 47 encryptions
@@ -686,4 +676,4 @@ plt.xlabel('% Chance of Correct Observation')
 plt.ylabel('Encryptions To Recover Key')
 ```
 
-> [!figure] ![[Pasted image 20251107173553.png]]
+> [!figure] ![[figura_101_3_2_2.png]]

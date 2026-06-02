@@ -61,7 +61,7 @@ for tnum in range(len(trace_array)):
 show(p)
 ```
 
-> [!figure] ![[bokeh_plot2.png]]
+> [!figure] ![[grafico_101_4_1_1.png]]
 
 Non ci dice niente, è impossibile capire quale sia l'esecuzione della SBOX.
 Possiamo provare a **eliminare la forma della traccia e far rimanere solo il segnale dell'output della SBOX.**
@@ -87,7 +87,7 @@ for hw in range(9):
 show(p)
 ```
 
-> [!figure] ![[bokeh_plot3.png]]
+> [!figure] ![[grafico_101_4_1_2.png]]
 
 Vediamo nel punto in cui il grafo ha i valori più alti che la SBOX sta producendo output. Il seguente serve a prenderne i valori.
 
@@ -109,7 +109,7 @@ p.yaxis.axis_label = "Average Value of Measurement"
 show(p)
 ```
 
-> [!figure] ![[bokeh_plot4.png]]
+> [!figure] ![[grafico_101_4_1_3.png]]
 
 > Si noti che la relazione è per lo più lineare, il che probabilmente potrebbe non sorprendere. È logico che impostare 8 bit di dati richieda all'incirca 8 volte la potenza necessaria per impostarne uno solo.
 > Si noterebbe anche che la pendenza della curva è negativa. Ciò avviene per una buona ragione. Se si richiama come avviene la misurazione della corrente in ingresso al dispositivo, ci si rendera' conto che la tensione DIMINUISCE all'aumentare della corrente. Cio' e' osservabile nella figura seguente:

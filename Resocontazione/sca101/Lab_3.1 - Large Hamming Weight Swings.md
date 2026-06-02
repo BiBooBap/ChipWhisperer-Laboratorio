@@ -64,8 +64,6 @@ for i in range(len(trace_array)):
         one_list.append(trace_array[i])
 ```
 
-<br>
-
 ```output
 This should be added to 1 list
 This should be added to 0 list
@@ -195,7 +193,7 @@ plt.plot(one_avg - zero_avg)
 plt.show()
 ```
 
-> [!figure] ![[Pasted image 20260519180417.png]]
+> [!figure] ![[figura_101_3_1_1.png]]
 
 <br>
 

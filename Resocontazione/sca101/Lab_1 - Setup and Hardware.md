@@ -3,7 +3,7 @@
 
 Per il progetto verra' usata la scheda di cattura (capture board) ChipWhisperer-Lite ("Capture + Ufo"), che verra' collegata alla scheda bersaglio (target board) CW308_STM32F3.
 
-> [!figure] ![[Pasted image 20260515165135.png]]
+> [!figure] ![[figura_101_1_1_1.png]]
 
 Nel framework questo setup verra' usato immettendo il parametro PLATFORM='CW308_STM32F3'
 
@@ -24,7 +24,7 @@ I settaggi di default sono i seguenti:
 - 1.2V, 1.8V, 2.5V, 3.3V, LDO SRC - J1/CW
 - 5V SRC - J1/CW
 
-> [!figure] ![[Pasted image 20260515165808.png]]
+> [!figure] ![[figura_101_1_1_2.png]]
 
 <br>
 

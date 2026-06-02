@@ -5,7 +5,7 @@
 
 Questo laboratorio ci porta a fare il sync delle tracce non usando il SAD come 1.1A, ma il *Dynamic Time Warping*.
 
-> [!latex]
+> [!latex] <span class="hide-default-title"></span>
 > $\text{Nell'analisi delle serie temporali, il } \textbf{Dynamic Time Warping}$
 > $\text{è un algoritmo usato per misurare la somiglianza tra due sequenze temporali}$
 > $\text{che potrebbero essere differenti nella velocità.}$
@@ -30,7 +30,7 @@ for i in range(10):
 plt
 ```
 
-> [!figure] ![[Pasted image 20251209122543.png]]
+> [!figure] ![[figura_201_1_2_1.png]]
 
 Da lontano non sembra troppo male, ma comunque non sono sincronizzate.
 
@@ -64,8 +64,6 @@ for i in range(16):
 plt
 ```
 
-<br>
-
 ```output
 2025-12-04 15:03:31,900 - lascar.session - INFO - Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
 INFO:lascar.session:Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
@@ -89,7 +87,7 @@ Best Guess is BB (4F) (Corr = 0.19261753846776164)
 Best Guess is F0 (3C) (Corr = 0.23673595260390173)
 ```
 
-> [!figure] ![[Pasted image 20251209123627.png]]
+> [!figure] ![[figura_201_1_2_2.png]]
 
 Come vediamo c'è troppo Jitter.
 
@@ -108,13 +106,11 @@ for i in range(10):
 plt
 ```
 
-<br>
-
 ```output
 100%|█████████████████████████████████████████████████████████████████████████████| 1000/1000 [00:06<00:00, 155.92it/s]
 ```
 
-> [!figure] ![[Pasted image 20251209123825.png]]
+> [!figure] ![[figura_201_1_2_3.png]]
 
 Meglio, ma c'è ancora Jitter.
 
@@ -142,8 +138,6 @@ for i in range(16):
 plt
 ```
 
-<br>
-
 ```output
 2025-12-04 15:08:24,538 - lascar.session - INFO - Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
 INFO:lascar.session:Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
@@ -163,7 +157,7 @@ Best Guess is F2 (15) (Corr = 0.21089579981506548)
 Best Guess is 3A (88) (Corr = 0.21908352549409096)
 ```
 
-> [!figure] ![[Pasted image 20251209123954.png]]
+> [!figure] ![[figura_201_1_2_4.png]]
 
 Niente.
 
@@ -192,15 +186,13 @@ for i in range(10):
 plt
 ```
 
-<br>
-
 ```output
 100%|██████████████████████████████████████████████████████████████████████████████| 1000/1000 [11:08<00:00,  1.50it/s]
 CPU times: total: 11min 2s
 Wall time: 11min 9s
 ```
 
-> [!figure] ![[Pasted image 20251209130309.png]]
+> [!figure] ![[figura_201_1_2_5.png]]
 
 Vediamo che il risultato è accettabile, ma per il tempo passato a processare diventerà poi inefficiente.
 Proviamo una implementazione alternativa data dalla libreria `fastdtw`, che propone una soluzione più veloce in $O(n)$:
@@ -252,8 +244,6 @@ for wave in resynced_waves:
 plt
 ```
 
-<br>
-
 ```output
 Resyncing with FastDTW: 100% --------- 20/20 [00:07<00:00,  2.64it/s]
 Plotting results...
@@ -262,7 +252,7 @@ CPU times: total: 8.34 s
 Wall time: 8.31 s
 ```
 
-> [!figure] ![[Pasted image 20251209130842.png]]
+> [!figure] ![[figura_201_1_2_6.png]]
 
 Come possiamo vedere è più affidabile, e impiega meno tempo.
 Il valore che va scelto è `traces_to_process` che ora è a 20.
@@ -291,8 +281,6 @@ for i in range(16):
 plt
 ```
 
-<br>
-
 ```output
 2025-12-09 13:12:06,238 - lascar.session - INFO - Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
 INFO:lascar.session:Session Session: 1000 traces, 18 engines, batch_size=50, leakage_shape=(5000,)
@@ -316,6 +304,6 @@ Best Guess is BB (4F) (Corr = 0.19261753846776164)
 Best Guess is F0 (3C) (Corr = 0.23673595260390173)
 ```
 
-> [!figure] ![[Pasted image 20251209131332.png]]
+> [!figure] ![[figura_201_1_2_7.png]]
 
 Possiamo ben vedere che i risultati sono corretti e dal grafico subito sopra notiamo che abbiamo trovato il punto dove la SBOX esegue le operazioni nelle varie tracce sincronizzate.
