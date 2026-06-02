@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: amcw.github.io/chipwhisperer-quartz
+  baseUrl: biboobap.github.io/ChipWhisperer-Laboratorio
   ignorePatterns:
     - private
     - templates
