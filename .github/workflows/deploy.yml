@@ -42,13 +42,15 @@ jobs:
             ${{ runner.os }}-plugins-
       - name: Install Dependencies
         working-directory: ./quartz_site
-        run: npm ci
+        run: |
+          npm ci
+          npm cache clean --force
       - name: Install Quartz plugins
         working-directory: ./quartz_site
-        run: npx quartz plugin install
+        run: npx --yes quartz plugin install
       - name: Build Quartz
         working-directory: ./quartz_site
-        run: npx quartz build
+        run: npx --yes quartz build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
