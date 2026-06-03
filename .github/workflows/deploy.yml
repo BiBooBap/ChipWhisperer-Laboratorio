@@ -45,9 +45,9 @@ jobs:
         run: |
           npm ci
           npm cache clean --force
-      - name: Install Quartz plugins
+      - name: Install Dependencies
         working-directory: ./quartz_site
-        run: npx --yes quartz plugin install
+        run: npm install --prefer-offline --no-audit
       - name: Build Quartz
         working-directory: ./quartz_site
         run: npx --yes quartz build
