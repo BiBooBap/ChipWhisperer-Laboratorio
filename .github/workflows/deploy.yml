@@ -50,7 +50,9 @@ jobs:
         run: npm install --prefer-offline --no-audit
       - name: Build Quartz
         working-directory: ./quartz_site
-        run: npx --yes quartz build
+        run: |
+          chmod +x quartz/bootstrap-cli.mjs quartz/bootstrap-worker.mjs
+          npx --yes quartz build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
